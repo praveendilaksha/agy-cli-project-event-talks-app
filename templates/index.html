@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Hub | Premium Monitor</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background Decorative Gradients -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database database-icon"></i>
+                    <i class="fa-solid fa-bolt bolt-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>BigQuery <span>Release Hub</span></h1>
+                    <p>Real-time monitor & micro-blogging engine</p>
+                </div>
+            </div>
+            
+            <div class="status-actions">
+                <div class="last-updated-badge">
+                    <span class="status-dot green"></span>
+                    <span id="last-updated-text">Checking status...</span>
+                </div>
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <i id="refresh-icon" class="fa-solid fa-rotate-right"></i>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="main-content">
+            <!-- Filter & Search Toolbar -->
+            <section class="toolbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search release notes by keywords, dates...">
+                    <button id="clear-search-btn" class="clear-search" style="display: none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Filter by type:</span>
+                    <div class="filter-tags" id="filter-container">
+                        <button class="filter-tag active" data-type="all">All Updates</button>
+                        <button class="filter-tag" data-type="Feature">Features</button>
+                        <button class="filter-tag" data-type="Announcement">Announcements</button>
+                        <button class="filter-tag" data-type="Issue">Issues</button>
+                        <button class="filter-tag" data-type="Deprecated">Deprecated</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Skeleton (Dynamic) -->
+            <section id="loading-container" class="loading-grid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </section>
+
+            <!-- Empty State -->
+            <section id="empty-state" class="empty-state-container" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fa-regular fa-folder-open"></i>
+                </div>
+                <h3>No updates found</h3>
+                <p>Try refining your search terms or selecting a different filter tab.</p>
+            </section>
+
+            <!-- Cards Container -->
+            <section id="cards-container" class="notes-grid">
+                <!-- Injected dynamically via JavaScript -->
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>BigQuery Release Hub &bull; Powered by Flask, Vanilla JS, and CSS Custom Properties &copy; 2026</p>
+        </footer>
+    </div>
+
+    <!-- Twitter Composer Modal -->
+    <div id="tweet-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-brands fa-twitter tweet-modal-icon"></i>
+                    <h2>Compose Tweet</h2>
+                </div>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-instruction">Edit your update message below before sharing on X/Twitter:</p>
+                <div class="tweet-composer-area">
+                    <textarea id="tweet-textarea" rows="6" placeholder="What's happening?"></textarea>
+                    <div class="tweet-stats">
+                        <span id="char-counter" class="char-count">0 / 280</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-tweet-btn" class="btn btn-secondary">Cancel</button>
+                <button id="submit-tweet-btn" class="btn btn-twitter">
+                    <i class="fa-brands fa-twitter"></i>
+                    <span>Tweet Now</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
